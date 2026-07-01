@@ -1,0 +1,30 @@
+## Our project will api only
+	create project controller:
+		create project
+		list all project
+		show project
+		project has many 
+		
+		table name: project
+		cols: 	name
+			description
+			trans_flag
+			timestamps
+			
+			
+		table name: tasks
+		cols:
+			name
+			description
+			trans_flag
+			status [completed, working]
+			project_id reference
+			
+			
+			task can have same name but should be in different projects
+			
+			
+			
+Future enhancements:
+add webhook 
+implement sidekiq

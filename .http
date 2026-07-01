@@ -1,0 +1,82 @@
+POST http://localhost:3000/projects HTTP/1.1
+Content-Type: application/json
+
+{
+  "project": {
+    "name": "My first Project",
+    "description": "This is a first project"
+  }
+}
+
+### list projects
+
+GET http://localhost:3000/projects HTTP/1.1
+Content-Type: application/json,
+Authorization: eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxfQ.-I1AuGg9ndRQ4sfqcLixwTgVq2KumrXeKeJUwz4RzRQ
+
+###
+GET http://localhost:3000/projects/5 HTTP/1.1
+Content-Type: application/json 
+
+###
+
+DELETE http://localhost:3000/projects/3 HTTP/1.1
+Content-Type: application/json
+
+
+# tasks
+#get
+
+###
+GET http://localhost:3000/projects/5/tasks HTTP/1.1
+Content-Type: application/json
+
+###
+
+#show
+GET http://localhost:3000/projects/5/tasks/1 HTTP/1.1
+Content-Type: application/json
+
+
+###
+# create
+POST http://localhost:3000/projects/5/tasks HTTP/1.1
+Content-Type: application/json
+
+{
+  "tasks": {
+    "name": "My ssecond task11",
+    "description": "This is a second task",
+    "project_id": "5"
+  }
+}
+
+# webhook calling api
+###
+
+POST http://localhost:3000/webhooks/task_status HTTP/1.1
+Content-Type: application/json
+
+{
+  "task_id": 15,
+  "status": "completed"
+}
+
+### via webhook
+POST http://localhost:3000/webhooks/task_status_via_webhook HTTP/1.1
+Content-Type: application/json,
+X-WEBHOOK-SECRET: yash_webhook_secret_key
+
+{
+  "task_id": 15,
+  "status": "pending"
+}
+
+### login
+POST http://localhost:3000/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "yashwant@mail.com",
+  "password": "Password@123"
+}
